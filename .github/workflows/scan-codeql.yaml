@@ -6,8 +6,10 @@ on:
         type: string
       dotnet-version:
         required: false
-        default: "10.0.x"
-        description: "The .NET version to setup for the build"
+        default: |
+          10.0.x
+          11.0.x
+        description: "The .NET versions to setup for the build"
         type: string
 
 jobs:
