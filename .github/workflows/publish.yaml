@@ -89,7 +89,7 @@ jobs:
             mkdir -p "/srv/incoming/plugin/${{ github.repository }}/${{ inputs.version }}" || exit 1
 
       - name: Upload Jellyfin Plugin Repository Assets
-        uses: burnett01/rsync-deployments@4d419d1dc46d4a8a2b6ceab2f951f0f93b2da8f5 # v9
+        uses: burnett01/rsync-deployments@0092e70aaa4a2f39801464666f5d1133537d530a # v10
         if: ${{ contains(github.repository, 'jellyfin/') }}
         with:
           switches: -vrptz
