@@ -19,14 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Rebase PR
-        uses: peter-evans/rebase@e4945786f7ca41fe6e101cead4395f5489593943 # v4.0.0
+        uses: peter-evans/rebase@a405fd0b244986438a94e9f2f78cb37b30eda5e9 # v4.1.3
         id: rebase
         with:
           head: ${{ inputs.rebase-head }}
 
       - name: Add Success Reaction
         if: ${{ steps.rebase.outputs.rebased-count == 1 }}
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@e9ce7558a3004160b6faead2e02f5b034f67f4ce # v5.0.2
         with:
           token: ${{ secrets.token }}
           repository: ${{ inputs.repository-full-name }}
@@ -35,7 +35,7 @@ jobs:
 
       - name: Add Failure Reaction
         if: ${{ steps.rebase.outputs.rebased-count == 0 || failure() }}
-        uses: peter-evans/create-or-update-comment@e8674b075228eee787fea43ef493e45ece1004c9 # v5.0.0
+        uses: peter-evans/create-or-update-comment@e9ce7558a3004160b6faead2e02f5b034f67f4ce # v5.0.2
         with:
           token: ${{ secrets.token }}
           repository: ${{ inputs.repository-full-name }}
